@@ -58,11 +58,15 @@ Requirements: Node 20.19+ (the tests need Node 22.5+ for `node:sqlite`), Rust (s
 | Type check | `npm run typecheck` |
 | Build installers for this OS | `npm run desktop:build`; output goes to `src-tauri/target/release/bundle/` |
 
-On Debian or Ubuntu, install the built package with:
+Install the built app on Linux, run from the project folder:
 
-```sh
-sudo apt install "./src-tauri/target/release/bundle/deb/Kalinaw Desk_0.1.0_amd64.deb"
-```
+| Linux | Command |
+|---|---|
+| Any distro, including Arch / Omarchy (current user, no sudo) | `bash scripts/install-linux.sh` |
+| Debian / Ubuntu (system-wide package) | `sudo apt install "./src-tauri/target/release/bundle/deb/Kalinaw Desk_0.1.0_amd64.deb"` |
+
+The script copies the app to `~/.local/bin`, adds it to the app launcher with its icon, and is undone with
+`bash scripts/install-linux.sh --uninstall` (your data is kept). Run it again after each new build to update.
 
 Installers are built on the OS they are for: build the Windows installer on Windows, the macOS one on a Mac.
 
