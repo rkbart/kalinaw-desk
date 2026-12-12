@@ -1,0 +1,80 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/public-sans/index.css';
+@import 'tailwindcss';
+
+/* Kalinaw Desk — "capiz & reef".
+   Capiz: the pearly shell windows of Filipino houses; the room rack is drawn as their lattice.
+   Ink is the Dumaguete sea at dusk; reef coral (Apo Island) is used ONLY for primary actions. */
+@theme {
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  --color-capiz: #f4f6f3;        /* app background */
+  --color-pane: #ffffff;         /* panels, rows */
+  --color-pearl: #e9eeeb;        /* capiz pane fill, hover */
+  --color-ink: #10303a;          /* text, structure (12.8:1 on capiz) */
+  --color-tide: #4f6670;         /* secondary text (5.6:1) */
+  --color-shallows: #cbd6d4;     /* decorative rules */
+  --color-edge: #6f8589;         /* input borders (3.9:1) */
+  --color-reef: #c8384a;         /* primary action (white text 5.1:1) */
+  --color-reef-deep: #a82c3c;
+  --color-tonight: #fff6d9;      /* tonight column wash */
+
+  /* Stay status — always paired with a text label or icon */
+  --color-reserved: #2f6f9f;
+  --color-reserved-tint: #dce8f2;
+  --color-inhouse: #1f7a6c;
+  --color-inhouse-tint: #d7ece7;
+  --color-departed: #6b7c80;
+  --color-departed-tint: #e6eaea;
+  /* Housekeeping */
+  --color-dirty: #8a5a12;
+  --color-dirty-tint: #fbf0dc;
+  --color-clean: #1f7a6c;
+  --color-clean-tint: #d7ece7;
+  --color-ooo: #5b6466;
+  --color-ooo-tint: #e3e5e5;
+  --color-danger: #b42335;
+  /* starter names used by the sign-in screens */
+  --color-surface: #f4f6f3;
+  --color-muted: #4f6670;
+  --color-line: #6f8589;
+  --color-accent: #c8384a;
+  --color-accent-ink: #ffffff;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-capiz);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--color-reserved); outline-offset: 2px; }
+button, [role='button'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* The capiz lattice: thin pearl rules on a quiet grid, used behind the room rack and on room panes. */
+.capiz-pane {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.9), rgba(233,238,235,.9));
+  box-shadow: inset 0 0 0 1px var(--color-shallows), inset 0 0 0 3px rgba(255,255,255,.7);
+}
+
+dialog::backdrop { background: rgba(16, 48, 58, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Printing: only what is rendered into #print (a statement or a report) is printed, on A4. */
+#print { display: none; }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; font-size: 10.5pt; }
+  body > *:not(#print) { display: none !important; }
+  #print { display: block; }
+}

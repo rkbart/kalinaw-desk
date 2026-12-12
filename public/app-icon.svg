@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Kalinaw: a capiz-shell window, one pane lit (tonight's room) -->
+  <rect width="1024" height="1024" rx="224" fill="#10303a"/>
+  <g transform="translate(212 212)">
+    <rect x="0"   y="0"   width="180" height="180" rx="22" fill="#e9eeeb"/>
+    <rect x="210" y="0"   width="180" height="180" rx="22" fill="#f4f6f3"/>
+    <rect x="420" y="0"   width="180" height="180" rx="22" fill="#dde5e2"/>
+    <rect x="0"   y="210" width="180" height="180" rx="22" fill="#f4f6f3"/>
+    <rect x="210" y="210" width="180" height="180" rx="22" fill="#c8384a"/>
+    <rect x="420" y="210" width="180" height="180" rx="22" fill="#e9eeeb"/>
+    <rect x="0"   y="420" width="180" height="180" rx="22" fill="#dde5e2"/>
+    <rect x="210" y="420" width="180" height="180" rx="22" fill="#e9eeeb"/>
+    <rect x="420" y="420" width="180" height="180" rx="22" fill="#f4f6f3"/>
+  </g>
+</svg>
