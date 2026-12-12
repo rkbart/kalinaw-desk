@@ -120,3 +120,7 @@ can't book the last room twice.
 
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, Tauri 2 and SQLite. Fonts (Newsreader and Public Sans) are
 bundled, so the app looks the same offline.
+
+## License
+
+[MIT](LICENSE)
